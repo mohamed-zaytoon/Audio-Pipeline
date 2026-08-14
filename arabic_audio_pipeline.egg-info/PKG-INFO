@@ -1,0 +1,77 @@
+Metadata-Version: 2.4
+Name: arabic-audio-pipeline
+Version: 0.1.0
+Summary: YouTube playlist audio separation, Arabic dialogue cleanup, diarization, and chunk extraction.
+Requires-Python: <3.13,>=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: yt-dlp>=2024.8.6
+Requires-Dist: torch>=2.1
+Requires-Dist: torchaudio>=2.1
+Requires-Dist: soundfile>=0.12
+Requires-Dist: numpy>=1.24
+Provides-Extra: separation
+Requires-Dist: demucs>=4.0.1; extra == "separation"
+Provides-Extra: diarization
+Requires-Dist: pyannote.audio>=3.1; extra == "diarization"
+Provides-Extra: vad
+Requires-Dist: silero-vad>=5.1; extra == "vad"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+
+# Arabic Audio Chunking Extraction Pipeline
+
+This project downloads audio from a YouTube playlist, separates dialogue/music/sound effects, removes silence from dialogue, diarizes speakers, and writes timestamped Arabic conversation chunks.
+
+## Setup
+
+Install Python 3.10-3.12 and FFmpeg first. FFmpeg must be on `PATH`.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+python -m pip install -e ".[separation,diarization,vad,dev]"
+```
+
+For pyannote diarization, accept the model terms on Hugging Face and put your token in `.env`:
+
+```powershell
+copy .env.example .env
+notepad .env
+```
+
+## Usage
+
+Copy `config.example.json` to `config.json`, edit the playlist URL and limits, then run:
+
+```powershell
+python -m audio_pipeline run --config config.json
+```
+
+Individual stages:
+
+```powershell
+python -m audio_pipeline download --config config.json
+python -m audio_pipeline process --config config.json
+```
+
+## Output
+
+Each downloaded audio receives its own directory:
+
+```text
+output/
+  VIDEO_ID/
+    metadata.json
+    transcript/
+    original/audio.wav
+    separated/dialogue/dialogue_raw.wav
+    separated/dialogue/dialogue_clean.wav
+    separated/music/music.wav
+    separated/sound_effects/sound_effects.wav
+    chunking_dir/speakers_02/000012.350-000018.920.wav
+    segments.json
+    manifest.json
+```
+
+`hybrid` separation uses Demucs for vocals/music and optionally an external AudioSep command for sound effects. If AudioSep is disabled or unavailable, `sound_effects.wav` is a silent placeholder and `manifest.json` marks it as fallback quality.

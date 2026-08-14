@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-audio-pipeline"
+version = "0.1.0"
+description = "YouTube playlist audio separation, Arabic dialogue cleanup, diarization, and chunk extraction."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "yt-dlp[default,curl-cffi]>=2026.7.1",
+  "imageio-ffmpeg>=0.6.0",
+  "torch>=2.1",
+  "torchaudio>=2.1",
+  "soundfile>=0.12",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+separation = ["demucs>=4.0.1"]
+diarization = ["pyannote.audio>=3.1"]
+vad = ["silero-vad>=5.1"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["audio_pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

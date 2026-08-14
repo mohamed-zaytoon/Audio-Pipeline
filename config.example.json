@@ -1,0 +1,45 @@
+{
+  "playlist_url": "https://www.youtube.com/playlist?list=PLUchaczbQsJA",
+  "download_limit": 1,
+  "process_limit": 1,
+  "output_dir": "output",
+  "audio_format": "wav",
+  "sample_rate": 16000,
+  "hf_token_env": "HF_TOKEN",
+  "device": "auto",
+  "ffmpeg_path": null,
+  "separation": {
+    "backend": "hybrid",
+    "demucs_model": "htdemucs",
+    "audiosep_enabled": false,
+    "audiosep_command": null,
+    "sfx_query": "sound effects, non-speech, non-music sounds"
+  },
+  "diarization": {
+    "num_speakers": null,
+    "min_speakers": null,
+    "max_speakers": null,
+    "model": "pyannote/speaker-diarization-3.1"
+  },
+  "vad": {
+    "threshold": 0.5,
+    "min_speech_duration_ms": 250,
+    "min_silence_duration_ms": 300,
+    "speech_padding_ms": 120
+  },
+  "chunking": {
+    "min_chunk_seconds": 0.5,
+    "max_chunk_seconds": 30.0,
+    "merge_gap_seconds": 0.7
+  },
+  "youtube": {
+    "write_transcript": true,
+    "subtitle_languages": ["ar", "ar.*"],
+    "js_runtime": "node",
+    "cookies_from_browser": null,
+    "cookies_file": null,
+    "format_selector": "bestaudio[ext=m4a]/bestaudio/best",
+    "force_ipv4": true,
+    "extra_args": []
+  }
+}
